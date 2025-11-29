@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D Demo Video</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Orbitron', sans-serif;
+    background: #0a0a0a;
+    color: #d8e6ff;
+}
+
+nav {
+    width: 100%;
+    background-color: #001020;
+    text-align: center;
+    padding: 12px 0;
+    border-bottom: 2px solid #024b9b;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav a {
+    margin: 0 18px;
+    text-decoration: none;
+    color: #5ab3ff;
+    font-weight: bold;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #00ffcc;
+}
+
+header {
+    font-size: 36px;
+    font-weight: bold;
+    text-align: center;
+    color: #5ab3ff;
+    text-shadow: 0 0 15px #1e90ff, 0 0 30px #0084ff;
+    margin: 40px 20px;
+}
+
+section {
+    max-width: 900px;
+    margin: auto;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+video {
+    width: 100%;
+    max-width: 800px;
+    border-radius: 12px;
+    box-shadow: 0 0 20px #0077ff;
+    margin-bottom: 20px;
+}
+
+p {
+    font-size: 16px;
+    color: #cbe2ff;
+    line-height: 1.5;
+    max-width: 800px;
+    margin: 0 auto;
+}
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+    <a href="index.html">Home</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="video.html">3D Video</a>
+    <a href="components.html">Why These Components</a>
+</nav>
+
+<!-- VIDEO SECTION -->
+<section>
+    <header>3D Demo Video</header>
+
+    <video id="demo-video" controls>
+        <source src="demo-video.mp4" type="video/mp4">
+        Your browser does not support video playback.
+    </video>
+
+    <p>
+        This 3D animated video demonstrates the working of the Zero-Accident Pedestrian Protection System.
+        The barriers move automatically, sensors detect pedestrians and vehicles, and notifications are sent
+        in real-time. English audio explanation will be added using DFPlayer Mini.
+    </p>
+</section>
+
+<script>
+// Attempt auto-play
+document.addEventListener('DOMContentLoaded', () => {
+    const video = document.getElementById('demo-video');
+    if(video) video.play().catch(() => console.log('Autoplay blocked.'));
+
+    function receiveESP32Data(data) {
+        console.log('ESP32 Data Received:', data);
+    }
+
+    setTimeout(() => {
+        receiveESP32Data({ pedestrian: true, barrier: "DOWN" });
+    }, 3000);
+});
+</script>
+
+</body>
+</html>

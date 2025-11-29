@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pedestrian Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Orbitron', sans-serif;
+    background: #0a0a0a;
+    color: #d8e6ff;
+}
+
+nav {
+    width: 100%;
+    background-color: #001020;
+    text-align: center;
+    padding: 12px 0;
+    border-bottom: 2px solid #024b9b;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav a {
+    margin: 0 18px;
+    text-decoration: none;
+    color: #5ab3ff;
+    font-weight: bold;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #00ffcc;
+}
+
+header {
+    font-size: 36px;
+    font-weight: bold;
+    text-align: center;
+    color: #5ab3ff;
+    text-shadow: 0 0 15px #1e90ff, 0 0 30px #0084ff;
+    margin: 40px 20px;
+}
+
+.dashboard {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    padding: 20px;
+}
+
+.card {
+    background: linear-gradient(145deg, #000b1a, #001331);
+    padding: 25px;
+    border-radius: 14px;
+    width: 240px;
+    text-align: center;
+    box-shadow: 0 0 15px #003b7a;
+    border: 1px solid #024b9b;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 25px #0077ff;
+}
+
+.card h2 {
+    color: #5ab3ff;
+    margin-bottom: 12px;
+}
+
+.card p {
+    font-size: 20px;
+    margin: 5px 0;
+}
+
+.status-indicator {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-top: 10px;
+    box-shadow: 0 0 15px #000;
+    transition: 0.3s;
+}
+
+.green { background-color: #00ffcc; box-shadow: 0 0 15px #00ffcc; }
+.red { background-color: #ff0033; box-shadow: 0 0 15px #ff0033; }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+    <a href="index.html">Home</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="video.html">3D Video</a>
+    <a href="components.html">Why These Components</a>
+</nav>
+
+<section>
+    <header>Dashboard</header>
+    <div class="dashboard">
+        <div class="card">
+            <h2>Pedestrian (Laser Break)</h2>
+            <p id="dashboard-pedestrian-status">Not Detected</p>
+            <span id="dashboard-pedestrian-indicator" class="status-indicator red"></span>
+        </div>
+        <div class="card">
+            <h2>Barrier</h2>
+            <p id="dashboard-barrier-status">UP</p>
+            <span id="dashboard-barrier-indicator" class="status-indicator green"></span>
+        </div>
+        <div class="card">
+            <h2>Vehicle Distance</h2>
+            <p id="dashboard-vehicle-distance">0 cm</p>
+        </div>
+    </div>
+</section>
+
+<script>
+function updateDashboard(data) {
+    document.getElementById("dashboard-pedestrian-status").innerText =
+        data.pedestrian ? "Detected" : "Not Detected";
+
+    document.getElementById("dashboard-pedestrian-indicator").className =
+        "status-indicator " + (data.pedestrian ? "green" : "red");
+
+    document.getElementById("dashboard-barrier-status").innerText = data.barrier;
+
+    document.getElementById("dashboard-barrier-indicator").className =
+        "status-indicator " + (data.barrier === "UP" ? "green" : "red");
+
+    document.getElementById("dashboard-vehicle-distance").innerText =
+        data.vehicle_distance + " cm";
+}
+
+// Dummy simulation
+setInterval(() => {
+    const fake = {
+        pedestrian: Math.random() > 0.5,
+        barrier: Math.random() > 0.5 ? "UP" : "DOWN",
+        vehicle_distance: Math.floor(Math.random() * 200)
+    };
+    updateDashboard(fake);
+}, 2000);
+</script>
+
+</body>
+</html>

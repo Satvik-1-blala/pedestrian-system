@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Why These Components</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .components-intro {
+            max-width: 950px;
+            margin: 20px auto 10px;
+            padding: 0 20px 10px;
+            font-size: 15px;
+            color: #cbe2ff;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        .components-grid {
+            max-width: 1150px;
+            margin: 0 auto 40px;
+            padding: 10px 20px 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .component-card {
+            background: rgba(0, 15, 40, 0.82);
+            border-radius: 16px;
+            border: 1px solid rgba(90, 179, 255, 0.5);
+            box-shadow: 0 0 18px rgba(0, 120, 255, 0.35);
+            backdrop-filter: blur(8px);
+            padding: 18px 20px 20px;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        .component-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 0 26px rgba(0, 230, 255, 0.45);
+            border-color: #00ffcc;
+        }
+
+        .component-card h2 {
+            margin: 0 0 4px;
+            font-size: 18px;
+            color: #5ab3ff;
+        }
+
+        .component-role {
+            margin: 0 0 10px;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #8fd5ff;
+        }
+
+        .component-card h3 {
+            margin: 10px 0 4px;
+            font-size: 13px;
+            color: #9fd9ff;
+        }
+
+        .component-card p {
+            margin: 0 0 6px;
+            font-size: 13px;
+            color: #cbe2ff;
+            line-height: 1.5;
+        }
+
+        .component-section-label {
+            max-width: 1150px;
+            margin: 30px auto 10px;
+            padding: 0 22px;
+            font-size: 13px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #6fb8ff;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 600px) {
+            .components-intro {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="video.html">3D Video</a>
+    <a href="components.html">Why These Components</a>
+</nav>
+
+<header>Why These Components</header>
+
+<div class="components-intro">
+    This page explains why each component was selected for the Zero-Accident Pedestrian Protection System,
+    and why common alternatives were not chosen. The goal is to show that every part is used with a clear
+    logic, keeping cost, reliability and school-level practicality in mind.
+</div>
+
+<!-- A. MAIN CONTROLLERS -->
+<div class="component-section-label">Main Controllers</div>
+<div class="components-grid">
+
+    <div class="component-card">
+        <h2>Arduino UNO</h2>
+        <p class="component-role">Primary control board</p>
+        <h3>Why this component?</h3>
+        <p>
+            Arduino UNO is easy to program, widely documented and perfect for school-level embedded projects.
+            It has enough digital and analog pins to connect the laser module, LDR, ultrasonic sensor,
+            servo motors, buzzer and DFPlayer without needing extra expanders.
+        </p>
+        <p>
+            It works on 5 V logic, which directly matches most of the modules used in this project, reducing
+            the need for level shifting and making wiring simpler and safer.
+        </p>
+        <h3>Why not alternatives?</h3>
+        <p>
+            Boards like Raspberry Pi are more expensive, need an operating system and are overkill for simple
+            sensor control. Smaller 3.3 V boards (like bare ESP32) require more care in wiring and level
+            shifting, which increases complexity for a Class 10 prototype.
+        </p>
+    </div>
+
+    <div class="component-card">
+        <h2>ESP32-CAM</h2>
+        <p class="component-role">Notification and future AI module</p>
+        <h3>Why this component?</h3>
+        <p>
+            ESP32-CAM combines a Wi-Fi capable ESP32 microcontroller with a camera on a very low-cost module.
+            It fits the idea of sending wireless alerts and, in future versions, can be used for AI-based
+            human detection at the crossing.
+        </p>
+        <p>
+            It runs directly from 5 V with an onboard regulator and can be integrated with the web dashboard
+            concept, making the system feel modern and IoT-ready.
+        </p>
+        <h3>Why not alternatives?</h3>
+        <p>
+            A Raspberry Pi with camera is far more expensive and power hungry. Normal CCTV/IP cameras cannot
+            easily run custom logic or talk directly to the project’s microcontroller without extra hardware
+            and complex networking.
+        </p>
+    </div>
+</div>
+
+<!-- B. SENSORS & DETECTION -->
+<div class="component-section-label">Sensors and Detection</div>
+<div class="components-grid">
+
+    <div class="component-card">
+        <h2>Arduino Laser Module</h2>
+        <p class="component-role">Pedestrian beam transmitter</p>
+        <h3>Why this component?</h3>
+        <p>
+            The laser module creates a narrow, straight beam exactly across the pedestrian path. When someone
+            steps into the crossing, the beam is broken in a very clear and sharp way, which the system
+            can detect reliably.
+        </p>
+        <p>
+            This gives precise information that a person has actually entered the crossing zone, not just
+            passed somewhere near it.
+        </p>
+        <h3>Why not alternatives?</h3>
+        <p>
+            Ultrasonic or PIR sensors detect motion or presence but cannot define a strict line like a laser
+            beam. They can trigger even when someone is only walking beside the road, which would cause
+            false barriers and confuse drivers.
+        </p>
+    </div>
+
+    <div class="component-card">
+        <h2>LDR (Light Dependent Resistor)</h2>
+        <p class="component-role">Laser beam receiver</p>
+        <h3>Why this component?</h3>
+        <p>
+            The LDR is used to sense the brightness of the laser at the receiving end. When the beam is present,
+            the LDR sees strong light; when a pedestrian blocks the beam, the light suddenly drops, and Arduino
+            can read this change as a crossing event.
+        </p>
+        <p>
+            It is cheap, simple and works directly with the analog input of Arduino without the need for any
+            complex interface IC.
+        </p>
+        <h3>Why not alternatives?</h3>
+        <p>
+            Camera-based detection for just a single beam is overkill and harder to code. Photodiodes and
+            phototransistors are also possible, but they are more sensitive to small alignment issues and
+            usually need extra amplifier circuitry.
+        </p>
+    </div>
+
+    <div class="component-card">
+        <h2>IR Sensor</h2>
+        <p class="component-role">Backup pedestrian / object sensor</p>
+        <h3>Why this component?</h3>
+        <p>
+            The IR sensor acts as a backup detection element in case the laser beam is misaligned or strong
+            sunlight affects the LDR reading. It can still detect when something is present near the crossing.
+        </p>
+        <p>
+            Adding this second layer improves reliability and shows a fail-safe mindset in the design, which is
+            important for any safety system.
+        </p>
+        <h3>Why not alternatives?</h3>
+        <p>
+            Using only one type of sensor makes the system vulnerable to single-point failure. More advanced
+            sensors like LiDAR are too costly and unnecessary for a school-level pedestrian model.
+        </p>
+    </div>
+
+    <div class="component-card">
+        <h2>Ultrasonic Sensor (HC-SR04)</h2>
+        <p class="component-role">Vehicle distance measurement</p>
+        <h3>Why this component?</h3>
+        <p>
+            The ultrasonic sensor measures the distance of approaching vehicles. This allows the system to know
+            whether a vehicle is too close to the crossing and gives time to activate alerts before a possible
+            collision.
+        </p>
+        <p>
+            It works even in complete darkness and does not depend on the color or brightness of the object,
+            which is helpful on roads.
+        </p>
+        <h3>Why not alternatives?</h3>
+        <p>
+            Simple IR obstacle sensors cannot measure exact distance and are more affected by the color and
+            reflectivity of the vehicle. Radar modules are more expensive and complex for a school-level
+            demonstration.
+        </p>
+    </div>
+</div>
+
+<!-- C. OUTPUT DEVICES -->
+<div class="component-section-label">Output and Alert Devices</div>
+<div class="components-grid">
+
+    <div class="component-card">
+        <h2>Servo Motors</h2>
+        <p class="component-role">Barrier movement control</p>
+        <h3>Why this component?</h3>
+        <p>
+            Servo motors can move to a fixed angle accurately, which is perfect for barrier gates that need to
+            open and close to specific positions. They are easy to control using simple PWM signals from Arduino.
+        </p>
+        <p>
+            Their geared construction provides enough torque to lift lightweight model barriers made from
+            cardboard or foam.
+        </p>
+        <h3>Why not alternatives?</h3>
+        <p>
+            DC motors rotate continuously and require extra limit switches or encoders to stop in the correct
+            position. Stepper motors are bulkier and more complex to drive, which is unnecessary for a small
+            exhibition model.
+        </p>
+    </div>
+
+    <div class="component-card">
+        <h2>Buzzer</h2>
+        <p class="component-role">Immediate warning sound</p>
+        <h3>Why this component?</h3>
+        <p>
+            The buzzer provides an instant, sharp alarm whenever the system detects danger, such as a vehicle
+            coming too close while a pedestrian is on the crossing.
+        </p>
+        <p>
+            It is simple to drive directly from the Arduino using a transistor if needed and reacts instantly
+            without any delay.
+        </p>
+        <h3>Why not alternatives?</h3>
+        <p>
+            Relying only on visual indicators can fail if someone is not looking at the signal. A full-sized
+            siren is too loud and unnecessary for a classroom or exhibition environment.
+        </p>
+    </div>
+
+    <div class="component-card">
+        <h2>DFPlayer Mini + Speaker</h2>
+        <p class="component-role">Voice alert system</p>
+        <h3>Why this component?</h3>
+        <p>
+            DFPlayer Mini allows pre-recorded English voice messages to be played directly from a microSD card.
+            The system can give clear instructions such as “Please cross safely, vehicles are stopped.”
+        </p>
+        <p>
+            It works independently from the ESP32 and does not need an internet connection, making the system
+            reliable even without Wi-Fi.
+        </p>
+        <h3>Why not alternatives?</h3>
+        <p>
+            Generating real-time speech from Arduino alone is not practical. Using a full smartphone or computer
+            just for audio is too costly and makes the hardware setup more complicated than required.
+        </p>
+    </div>
+</div>
+
+<!-- D. POWER AND ELECTRICAL -->
+<div class="component-section-label">Power and Electrical Distribution</div>
+<div class="components-grid">
+
+    <div class="component-card">
+        <h2>10,000 mAh Power Bank</h2>
+        <p class="component-role">Main power source</p>
+        <h3>Why this component?</h3>
+        <p>
+            A power bank gives a stable 5 V USB output and already contains proper charging and protection
+            circuits. It is safe to use in exhibitions and school environments, and it makes the model portable.
+        </p>
+        <p>
+            It can power the controller, sensors and barrier servos for a reasonable demonstration duration
+            without needing a mains socket right next to the model.
+        </p>
+        <h3>Why not alternatives?</h3>
+        <p>
+            Open-frame SMPS modules connected directly to 230 V AC are riskier in a school setup and require
+            extra care and insulation. Loose battery packs without protection can also be unsafe if mishandled.
+        </p>
+    </div>
+
+    <div class="component-card">
+        <h2>Buck Converter</h2>
+        <p class="component-role">5 V regulated supply for load</p>
+        <h3>Why this component?</h3>
+        <p>
+            The buck converter ensures that a clean, stable 5 V is supplied to servos and other components,
+            without overloading the Arduino’s onboard regulator. It can handle higher current safely.
+        </p>
+        <p>
+            It also allows future flexibility if the input source changes, because the output voltage can be
+            adjusted and monitored easily with a multimeter.
+        </p>
+        <h3>Why not alternatives?</h3>
+        <p>
+            Powering servos directly from the Arduino 5 V pin can cause voltage drops and random resets.
+            Linear regulators waste power as heat and are not efficient for higher currents.
+        </p>
+    </div>
+
+    <div class="component-card">
+        <h2>USB Cable</h2>
+        <p class="component-role">Programming and backup power path</p>
+        <h3>Why this component?</h3>
+        <p>
+            The USB cable is used to program the Arduino UNO and can also act as a secondary power source
+            during testing from the computer.
+        </p>
+        <p>
+            It gives a safe and standard way to connect the microcontroller to a laptop without any custom
+            wiring during development and debugging.
+        </p>
+        <h3>Why not alternatives?</h3>
+        <p>
+            Direct serial programmer connections are less universal and can be confusing for basic setups.
+            Custom power wiring without USB would remove the easy plug-and-play feature of Arduino.
+        </p>
+    </div>
+
+    <div class="component-card">
+        <h2>Jumper Wires</h2>
+        <p class="component-role">Signal and low-power connections</p>
+        <h3>Why this component?</h3>
+        <p>
+            Jumper wires allow quick and flexible connections between the Arduino, sensors and modules without
+            soldering. They make the circuit easy to modify or repair during experimentation.
+        </p>
+        <p>
+            Male-to-male, male-to-female and female-to-female combinations cover almost all header types used
+            on development boards and modules.
+        </p>
+        <h3>Why not alternatives?</h3>
+        <p>
+            Fully soldered wiring makes changes difficult if any logic or pin mapping needs to be updated.
+            Ribbon cables with IDC connectors are more suited for permanent products, not for a student
+            prototype that is still evolving.
+        </p>
+    </div>
+
+    <div class="component-card">
+        <h2>Screw Terminals / Connectors</h2>
+        <p class="component-role">Reliable power distribution</p>
+        <h3>Why this component?</h3>
+        <p>
+            Screw terminals provide a firm mechanical connection for power lines coming from the buck converter
+            to servos and other components. They reduce the chance of loose wires during transport or handling.
+        </p>
+        <p>
+            Connections can be tightened or changed with a screwdriver without any soldering, which is ideal
+            for a student project.
+        </p>
+        <h3>Why not alternatives?</h3>
+        <p>
+            Just twisting wires together or using only breadboard holes is not reliable for higher current
+            loads and moving parts. Soldered connectors are more permanent and harder to reconfigure on-site.
+        </p>
+    </div>
+</div>
+
+<!-- E. STRUCTURAL ELEMENTS -->
+<div class="component-section-label">Model Structure and Mechanics</div>
+<div class="components-grid">
+
+    <div class="component-card">
+        <h2>Thermocol Base Model</h2>
+        <p class="component-role">Road and zebra crossing base</p>
+        <h3>Why this component?</h3>
+        <p>
+            Thermocol is lightweight, easy to cut and shape, and can hold small poles, barriers and wires
+            without cracking. It is ideal for quickly building the road and zebra crossing layout.
+        </p>
+        <p>
+            It also keeps the overall model weight low, making it easy to carry between classrooms,
+            exhibitions and different schools.
+        </p>
+        <h3>Why not alternatives?</h3>
+        <p>
+            Wooden bases are heavier and require tools for cutting and drilling. Acrylic sheets are more
+            expensive and difficult to modify at the last moment.
+        </p>
+    </div>
+
+    <div class="component-card">
+        <h2>Cardboard / Foam Barriers</h2>
+        <p class="component-role">Physical safety barrier</p>
+        <h3>Why this component?</h3>
+        <p>
+            The barriers are made from lightweight cardboard or foam so that small servo motors can easily
+            lift and lower them without needing high-torque industrial motors.
+        </p>
+        <p>
+            The material is safe to use, and if it breaks, it can be quickly replaced during the exhibition
+            using simple tools.
+        </p>
+        <h3>Why not alternatives?</h3>
+        <p>
+            Heavy wooden or metal barriers would put too much load on the servos and might damage gears.
+            3D-printed parts are good but require a printer, which is not always available in every school.
+        </p>
+    </div>
+
+    <div class="component-card">
+        <h2>Glue Gun, Tape and Supports</h2>
+        <p class="component-role">Mechanical fixing and stability</p>
+        <h3>Why this component?</h3>
+        <p>
+            Hot glue, tape and small support sticks are used to firmly hold sensors, poles and barriers
+            in position so that alignment does not change during movement or transport.
+        </p>
+        <p>
+            They make the prototype strong enough for repeated demonstrations while still allowing quick
+            repairs if anything comes loose.
+        </p>
+        <h3>Why not alternatives?</h3>
+        <p>
+            Using only screws in thermocol is not reliable because it can crumble. Industrial mounting
+            hardware is unnecessary and increases cost and weight for a small educational model.
+        </p>
+    </div>
+</div>
+
+<!-- F. SYSTEM FEATURES -->
+<div class="component-section-label">System-Level Features</div>
+<div class="components-grid">
+
+    <div class="component-card">
+        <h2>ESP32 Notification System</h2>
+        <p class="component-role">Wireless alerts concept</p>
+        <h3>Why this component?</h3>
+        <p>
+            Using the ESP32’s Wi-Fi ability, the system can send alerts to a mobile device or a future
+            cloud dashboard whenever a risky situation is detected at the crossing.
+        </p>
+        <p>
+            This matches the idea of a modern smart-city system where field devices are connected to a
+            central monitoring platform.
+        </p>
+        <h3>Why not alternatives?</h3>
+        <p>
+            GSM modules add recurring SIM card cost and require network coverage everywhere. Wired serial
+            connections are not practical for long distances between the crossing and a control room.
+        </p>
