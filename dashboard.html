@@ -115,15 +115,25 @@ header {
             <p id="dashboard-pedestrian-status">Not Detected</p>
             <span id="dashboard-pedestrian-indicator" class="status-indicator red"></span>
         </div>
+
         <div class="card">
             <h2>Barrier</h2>
             <p id="dashboard-barrier-status">UP</p>
             <span id="dashboard-barrier-indicator" class="status-indicator green"></span>
         </div>
+
         <div class="card">
             <h2>Vehicle Distance</h2>
             <p id="dashboard-vehicle-distance">0 cm</p>
         </div>
+
+        <!-- NEW SYSTEM HEALTH CARD -->
+        <div class="card">
+            <h2>System Health</h2>
+            <p id="dashboard-health-status">OK</p>
+            <span id="dashboard-health-indicator" class="status-indicator green"></span>
+        </div>
+
     </div>
 </section>
 
@@ -142,6 +152,13 @@ function updateDashboard(data) {
 
     document.getElementById("dashboard-vehicle-distance").innerText =
         data.vehicle_distance + " cm";
+
+    // NEW HEALTH STATUS UPDATE
+    document.getElementById("dashboard-health-status").innerText =
+        data.health ? "OK" : "Fault Detected";
+
+    document.getElementById("dashboard-health-indicator").className =
+        "status-indicator " + (data.health ? "green" : "red");
 }
 
 // Dummy simulation
@@ -149,7 +166,8 @@ setInterval(() => {
     const fake = {
         pedestrian: Math.random() > 0.5,
         barrier: Math.random() > 0.5 ? "UP" : "DOWN",
-        vehicle_distance: Math.floor(Math.random() * 200)
+        vehicle_distance: Math.floor(Math.random() * 200),
+        health: Math.random() > 0.3
     };
     updateDashboard(fake);
 }, 2000);
